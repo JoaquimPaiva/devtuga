@@ -1,15 +1,21 @@
 import { motion } from "framer-motion";
 import Section from "./Section";
 import SeniorButton from "./SeniorButton";
+import { useNavigate } from "react-router-dom";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="relative noise-overlay overflow-hidden">
-      {/* Grid pattern background */}
       <div className="absolute inset-0 grid-pattern opacity-40" />
-      {/* Radial glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full"
         style={{
@@ -23,7 +29,6 @@ const HeroSection = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease }}
         >
-          {/* Status line */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -39,7 +44,6 @@ const HeroSection = () => {
             </span>
           </motion.div>
 
-          {/* Main headline */}
           <div className="overflow-hidden mb-3">
             <motion.h1
               initial={{ y: 80, opacity: 0 }}
@@ -62,7 +66,6 @@ const HeroSection = () => {
             </motion.h1>
           </div>
 
-          {/* Description */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -73,18 +76,18 @@ const HeroSection = () => {
             e longevidade de código. Mais de uma década construindo para a web.
           </motion.p>
 
-          {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.75, ease }}
             className="flex flex-wrap gap-4 items-center"
           >
-            <SeniorButton>Ver Projetos</SeniorButton>
-            <SeniorButton variant="ghost">Sobre a abordagem →</SeniorButton>
+            <SeniorButton onClick={() => scrollTo("projetos")}>Ver Projetos</SeniorButton>
+            <SeniorButton variant="ghost" onClick={() => scrollTo("sobre")}>
+              Sobre a abordagem →
+            </SeniorButton>
           </motion.div>
 
-          {/* Scroll indicator */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
