@@ -15,7 +15,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ["'Inter'", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["'JetBrains Mono'", "'SF Mono'", "monospace"],
+        serif: ["'Instrument Serif'", "Georgia", "serif"],
+        mono: ["'SF Mono'", "'JetBrains Mono'", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -77,7 +78,19 @@ export default {
           to: { height: "0" },
         },
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(20px)" },
+          from: { opacity: "0", transform: "translateY(24px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "line-reveal": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
+        "counter": {
+          from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
       },
@@ -85,6 +98,9 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-up": "fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "fade-in": "fade-in 0.6s ease-out forwards",
+        "line-reveal": "line-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "counter": "counter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
       },
     },
   },
